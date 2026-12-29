@@ -145,13 +145,7 @@ function usePage(): [Page, (page: Page) => void] {
 
 function App() {
   const [page, goTo] = usePage();
-  const [loading, setLoading] = useState(true);
   const [transitioning, setTransitioning] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), 1150);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     document.title = pageMeta[page].title;
@@ -181,13 +175,6 @@ function App() {
 
   return (
     <div className="app-shell">
-      <div className={`page-loader ${loading ? 'is-visible' : 'is-hidden'}`} aria-hidden={!loading}>
-        <div className="loader-mark">
-          <img src={logo} alt="Diamond Detailz 808" />
-          <span className="loader-ring" />
-        </div>
-        <p>PREPARING THE FINISH</p>
-      </div>
       <div className={`route-wipe ${transitioning ? 'is-active' : ''}`} aria-hidden="true">
         <span /><span /><span />
       </div>
